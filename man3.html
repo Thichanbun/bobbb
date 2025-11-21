@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kỷ niệm của tụi mình - Màn 3</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: #ffe6ea; /* Nền màu hồng nhạt */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* ---- HEART CHÍNH GIỮA ---- */
+        .heart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1; 
+        }
+
+        .heart {
+            width: 260px;
+            height: 260px;
+            background: #ff5f8f; /* Màu trái tim chính */
+            position: relative;
+            transform: rotate(-45deg);
+            border-radius: 20px;
+            box-shadow: 0 0 15px #ff9bb3; 
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            width: 260px;
+            height: 260px;
+            background: #ff5f8f; 
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -130px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 130px;
+            top: 0;
+        }
+
+        .heart-text {
+            position: absolute;
+            width: 400px; 
+            text-align: center;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            
+            /* SỬA LỖI CHỮ KHÔNG RÕ */
+            font-size: 24px; 
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6); 
+        }
+
+        /* ---- HIỆU ỨNG TRÁI TIM RƠI (FALLING HEART) ---- */
+        .falling-heart {
+            position: absolute;
+            background-color: #ff9bb3; 
+            width: 15px; 
+            height: 15px;
+            transform: rotate(-45deg);
+            border-radius: 5px; 
+            animation: fall linear infinite; 
+            opacity: 0; 
+            z-index: 0;
+        }
+
+        .falling-heart:before,
+        .falling-heart:after {
+            content: "";
+            position: absolute;
+            background-color: #ff9bb3;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+
+        .falling-heart:before {
+            top: -7.5px;
+            left: 0;
+        }
+
+        .falling-heart:after {
+            left: 7.5px;
+            top: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100%) rotate(-45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="heart-container">
+        <div class="heart">
+            <div class="heart-text">Có những cuộc gặp không ngờ là khởi đầu cho cả một câu chuyện dài. Cảm ơn vì đã ở bên anh thời gian qua. Anh yêu vợ nhiều lắm 💖</div>
+        </div>
+    </div>
+
+    <script>
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            document.body.appendChild(heart);
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+
+        setInterval(createFallingHeart, 300);
+    </script>
+
+</body>
+</html>
+
+
+    
